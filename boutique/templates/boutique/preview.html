@@ -1,0 +1,12 @@
+<section id="preview" data-gsm="{{ product.weight_gsm }}" class="mt-4">
+  <h2 class="h5">Aperçu 3D</h2>
+  <p class="small text-muted">Faites glisser pour tourner le tee-shirt. Modèle indicatif.</p>
+  <div id="preview-3d" class="mx-auto" style="max-width: 420px; aspect-ratio: 1"></div>
+  <input type="range" id="angle" class="form-range" min="-180" max="180" value="0" aria-label="Angle de vue">
+
+  <h2 class="h5 mt-4">Essayer sur ma photo</h2>
+  <p class="small text-muted">Votre photo reste sur votre appareil. Faites glisser le tee-shirt pour le placer.</p>
+  <input type="file" id="photo" class="form-control mb-2" accept="image/*">
+  <canvas id="tryon" class="w-100 rounded d-none" style="touch-action: none"></canvas>
+  <input type="range" id="zoom" class="form-range d-none" min="30" max="150" value="80" aria-label="Taille du tee-shirt">
+</section>

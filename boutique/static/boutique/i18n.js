@@ -65,6 +65,10 @@
     "Aucun article pour le moment.": ["No posts yet.", "Aún no hay artículos."],
     "▶ Musique": ["▶ Music", "▶ Música"],
     "⏸ Pause": ["⏸ Pause", "⏸ Pausa"],
+        "Aperçu 3D": ["3D preview", "Vista 3D"],
+    "Essayer sur ma photo": ["Try it on my photo", "Probar en mi foto"],
+    "Faites glisser pour tourner le tee-shirt. Modèle indicatif.": ["Drag to rotate the T-shirt. Illustrative model.", "Arrastre para girar la camiseta. Modelo orientativo."],
+    "Votre photo reste sur votre appareil. Faites glisser le tee-shirt pour le placer.": ["Your photo stays on your device. Drag the T-shirt into place.", "Su foto permanece en su dispositivo. Arrastre la camiseta para colocarla."],
   };
   const COLUMNS = { en: 0, es: 1 };
   const originals = new WeakMap();

@@ -23,14 +23,14 @@
       <label class="form-label" for="color">Couleur</label>
       <select id="color" name="color" class="form-select mb-3" required>
         {% for c in product.published_colors %}
-          <option value="{{ c.id }}">{{ c.commercial_name }}</option>
+        <option value="{{ c.id }}" data-hex="{{ c.hex_code }}">{{ c.commercial_name }}</option>
         {% endfor %}
       </select>
 
       <label class="form-label" for="size">Taille</label>
       <select id="size" name="size" class="form-select mb-3" required>
         {% for s in product.sizes.all %}
-          <option value="{{ s.id }}">{{ s.name }}</option>
+            <option value="{{ s.id }}">{{ s.name }}</option>
         {% endfor %}
       </select>
 
@@ -59,4 +59,5 @@
     </form>
   </div>
 </div>
+{% include "boutique/preview.html" %}
 {% endblock %}
