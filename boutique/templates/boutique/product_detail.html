@@ -53,6 +53,10 @@
 
       <button type="submit" class="btn btn-dark w-100">Ajouter au panier</button>
     </form>
+        <form method="post" action="{% url 'boutique:toggle_favorite' product.slug %}" class="mt-2">
+      {% csrf_token %}
+      <button class="btn btn-outline-danger w-100">♥ Ajouter / retirer des favoris</button>
+    </form>
   </div>
 </div>
 {% endblock %}

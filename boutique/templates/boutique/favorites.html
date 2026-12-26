@@ -1,0 +1,31 @@
+{% extends "boutique/base.html" %}
+
+{% block title %}Mes favoris - ZAMBIA STORE{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Mes favoris</h1>
+<div class="row g-3">
+  {% for product in products %}
+    <div class="col-6 col-md-3">
+      <div class="card h-100">
+        {% if product.image_url %}
+          <img src="{{ product.image_url }}" class="card-img-top product-img" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+          <div class="card-img-top product-img"></div>
+        {% endif %}
+        <div class="card-body">
+          <h2 class="h6">{{ product.name }}</h2>
+          <p class="fw-bold">{{ product.price }} FCFA</p>
+          <a href="{% url 'boutique:product_detail' product.slug %}" class="btn btn-dark btn-sm">Voir</a>
+          <form method="post" action="{% url 'boutique:toggle_favorite' product.slug %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger btn-sm">Retirer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>Aucun favori pour le moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}
