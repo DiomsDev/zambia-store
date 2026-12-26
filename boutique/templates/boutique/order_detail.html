@@ -1,0 +1,33 @@
+{% extends "boutique/base.html" %}
+
+{% block title %}Ma commande - ZAMBIA STORE{% endblock %}
+
+{% block content %}
+<div class="card text-center border-success mb-4">
+  <div class="card-body">
+    <h1 class="h4">{{ congrats }}</h1>
+    <p class="mb-0">Merci {{ order.customer_name }}, votre commande est enregistrée.</p>
+  </div>
+</div>
+
+<p>Statut : <span class="badge text-bg-warning">{{ order.get_status_display }}</span></p>
+
+<ul class="list-group mb-3">
+  {% for item in order.items.all %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ item.quantity }} x {{ item.product.name }} ({{ item.color }}, {{ item.size.name }})</span>
+      <strong>{{ item.subtotal }} FCFA</strong>
+    </li>
+  {% endfor %}
+</ul>
+<p class="fs-4 text-end">Total : <strong>{{ order.total }} FCFA</strong></p>
+
+<h2 class="h5">Instructions de paiement</h2>
+<ol>
+  <li>Payez par Mobile Money au numéro marchand (à configurer).</li>
+  <li>Indiquez la référence <strong>{{ order.reference|stringformat:"s"|slice:":8"|upper }}</strong>.</li>
+  <li>Conservez le lien de cette page pour suivre votre commande.</li>
+</ol>
+
+<a href="{% url 'boutique:order_receipt' order.reference %}" class="btn btn-dark">Télécharger le reçu (PDF)</a>
+{% endblock %}

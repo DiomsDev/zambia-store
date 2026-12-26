@@ -1,0 +1,69 @@
+{% extends "boutique/base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Nos tee-shirts</h1>
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-6 col-md">
+    <select name="color" class="form-select" aria-label="Couleur">
+      <option value="">Couleur</option>
+      {% for c in colors %}
+        <option value="{{ c.id }}" {% if selected.color == c.id|stringformat:"s" %}selected{% endif %}>{{ c.commercial_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md">
+    <select name="size" class="form-select" aria-label="Taille">
+      <option value="">Taille</option>
+      {% for s in sizes %}
+        <option value="{{ s.id }}" {% if selected.size == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md">
+    <select name="material" class="form-select" aria-label="Matière">
+      <option value="">Matière</option>
+      {% for m in materials %}
+        <option value="{{ m.id }}" {% if selected.material == m.id|stringformat:"s" %}selected{% endif %}>{{ m.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md">
+    <select name="style" class="form-select" aria-label="Style">
+      <option value="">Style</option>
+      {% for st in styles %}
+        <option value="{{ st.id }}" {% if selected.style == st.id|stringformat:"s" %}selected{% endif %}>{{ st.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-md-auto">
+    <button class="btn btn-dark w-100">Filtrer</button>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for product in products %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card h-100">
+        {% if product.image_url %}
+          <img src="{{ product.image_url }}" class="card-img-top product-img" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+          <div class="card-img-top product-img"></div>
+        {% endif %}
+        <div class="card-body">
+          <h2 class="h6">{{ product.name }}</h2>
+          <p class="fw-bold mb-2">{{ product.price }} FCFA</p>
+          <div class="mb-2">
+            {% for c in product.published_colors %}
+              <span class="color-dot" style="background: {{ c.hex_code }}" title="{{ c.commercial_name }}"></span>
+            {% endfor %}
+          </div>
+          <a href="{% url 'boutique:product_detail' product.slug %}" class="btn btn-outline-dark btn-sm stretched-link">Voir</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>Aucun article ne correspond à votre recherche.</p>
+  {% endfor %}
+</div>
+{% endblock %}
