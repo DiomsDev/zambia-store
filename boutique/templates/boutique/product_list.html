@@ -1,6 +1,18 @@
 {% extends "boutique/base.html" %}
 
 {% block content %}
+<style>
+  .product-card { overflow: hidden; transition: transform .25s, box-shadow .25s; }
+  .product-visual { position: relative; overflow: hidden; }
+  .product-visual img { width: 100%; transition: transform .4s, opacity .4s; }
+  .hover-3d { position: absolute; inset: 0; background: #f8f9fa; }
+  .back-view { position: absolute; inset: 0; height: 100%; opacity: 0; }
+  @media (hover: hover) {
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+    .product-card:hover .product-visual img { transform: scale(1.06); }
+    .product-card:hover .back-view { opacity: 1; }
+  }
+</style>
 <h1 class="h3 mb-3">Nos tee-shirts</h1>
 
 <form method="get" class="row g-2 mb-4">
@@ -44,12 +56,20 @@
 <div class="row g-3">
   {% for product in products %}
     <div class="col-6 col-md-4 col-lg-3">
-      <div class="card h-100">
-        {% if product.image_url %}
-          <img src="{{ product.image_url }}" class="card-img-top product-img" alt="{{ product.name }}" loading="lazy">
-        {% else %}
-          <div class="card-img-top product-img"></div>
-        {% endif %}
+      <div class="card h-100 product-card">
+        <div class="product-visual" data-gsm="{{ product.weight_gsm }}"
+             data-color="{{ product.published_colors.0.hex_code }}" data-style="{{ product.styles.all.0.name }}">
+          {% if product.image_url %}
+            <img src="{{ product.image_url }}" class="card-img-top product-img" alt="{{ product.name }}" loading="lazy">
+          {% else %}
+            <div class="card-img-top product-img"></div>
+          {% endif %}
+          {% for photo in product.photos.all %}
+            {% if photo.angle == 3 %}
+              <img src="{{ photo.image_url }}" class="product-img back-view" alt="{{ product.name }} de dos" loading="lazy">
+            {% endif %}
+          {% endfor %}
+        </div>
         <div class="card-body">
           <h2 class="h6">{{ product.name }}</h2>
           <p class="fw-bold mb-2">{{ product.price }} FCFA</p>
@@ -58,7 +78,7 @@
               <span class="color-dot" style="background: {{ c.hex_code }}" title="{{ c.commercial_name }}"></span>
             {% endfor %}
           </div>
-          <a href="{% url 'boutique:product_detail' product.slug %}" class="btn btn-outline-dark btn-sm stretched-link">Voir</a>
+          <a href="{% url 'boutique:product_detail' product.slug %}" class="btn btn-dark btn-sm w-100 stretched-link">Choisir les options</a>
         </div>
       </div>
     </div>
