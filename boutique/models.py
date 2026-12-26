@@ -121,3 +121,55 @@ class OrderItem(models.Model):
     @property
     def subtotal(self):
         return self.quantity * self.unit_price
+    
+
+
+class SupportTicket(models.Model):
+    class Subject(models.TextChoices):
+        ORDER = "order", "Ma commande"
+        SIZE = "size", "Taille ou échange"
+        QUALITY = "quality", "Qualité ou défaut"
+        OTHER = "other", "Autre"
+
+    class Status(models.TextChoices):
+        NEW = "new", "Nouveau"
+        IN_PROGRESS = "progress", "En cours"
+        CLOSED = "closed", "Résolu"
+
+    name = models.CharField("nom", max_length=100)
+    phone = models.CharField("téléphone", max_length=20)
+    order_reference = models.CharField("référence de commande", max_length=36, blank=True)
+    subject = models.CharField("sujet", max_length=10, choices=Subject.choices)
+    message = models.TextField()
+    status = models.CharField(
+        "statut", max_length=10, choices=Status.choices, default=Status.NEW
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.get_subject_display()} - {self.name}"
+
+
+class BlogPost(models.Model):
+    class Cut(models.TextChoices):
+        CLASSIC = "classic", "Classique"
+        OVERSIZE = "oversize", "Oversize"
+
+    title = models.CharField("titre", max_length=120)
+    cut = models.CharField("coupe", max_length=10, choices=Cut.choices)
+    color = models.ForeignKey(
+        Color, verbose_name="couleur unie", on_delete=models.PROTECT
+    )
+    content = models.TextField("contenu")
+    image_url = models.URLField("image", blank=True)
+    is_published = models.BooleanField("publié", default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.title    

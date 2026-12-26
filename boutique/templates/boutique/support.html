@@ -1,0 +1,15 @@
+{% extends "boutique/base.html" %}
+
+{% block title %}SAV - ZAMBIA STORE{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Service après-vente</h1>
+{% for message in messages %}
+  <div class="alert alert-success">{{ message }}</div>
+{% endfor %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-dark">Envoyer ma demande</button>
+</form>
+{% endblock %}

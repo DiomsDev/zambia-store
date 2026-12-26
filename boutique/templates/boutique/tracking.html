@@ -1,0 +1,13 @@
+{% extends "boutique/base.html" %}
+
+{% block title %}Suivi - ZAMBIA STORE{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Suivre ma commande</h1>
+{% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-dark">Rechercher</button>
+</form>
+{% endblock %}

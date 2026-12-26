@@ -1,7 +1,8 @@
 from django.contrib import admin
 
-from .models import Color, Option, Order, OrderItem, Product
-
+from .models import (
+    BlogPost, Color, Option, Order, OrderItem, Product, SupportTicket,
+)
 
 @admin.register(Color)
 class ColorAdmin(admin.ModelAdmin):
@@ -48,3 +49,19 @@ class OrderAdmin(admin.ModelAdmin):
     list_filter = ("status", "motivation")
     search_fields = ("customer_name", "phone", "email")
     inlines = [OrderItemInline]
+    
+
+
+@admin.register(SupportTicket)
+class SupportTicketAdmin(admin.ModelAdmin):
+    list_display = ("name", "phone", "subject", "status", "created_at")
+    list_filter = ("status", "subject")
+    list_editable = ("status",)
+    search_fields = ("name", "phone", "order_reference")
+
+
+@admin.register(BlogPost)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ("title", "cut", "color", "is_published")
+    list_filter = ("cut", "is_published")
+        

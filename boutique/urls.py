@@ -1,7 +1,6 @@
 from django.urls import path
 
-from . import checkout, views
-
+from . import checkout, pages, views
 app_name = "boutique"
 
 urlpatterns = [
@@ -13,4 +12,7 @@ urlpatterns = [
     path("commande/", checkout.checkout, name="checkout"),
     path("commande/<uuid:reference>/", checkout.order_detail, name="order_detail"),
     path("commande/<uuid:reference>/recu/", checkout.order_receipt, name="order_receipt"),
+    path("sav/", pages.support, name="support"),
+    path("blog/", pages.blog, name="blog"),
+    path("suivi/", pages.tracking, name="tracking"),
 ]
