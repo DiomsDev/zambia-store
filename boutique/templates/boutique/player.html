@@ -1,5 +1,7 @@
+
 {% load static %}
-<div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+
+<div id="player" data-turbo-permanent class="d-flex justify-content-center align-items-center gap-2 mb-2">
   <button type="button" id="music-toggle" class="btn btn-dark btn-sm">▶ Musique</button>
   <select id="music-track" class="form-select form-select-sm w-auto" aria-label="Choisir un morceau">
     <option value="{% static 'boutique/music/piste1.mp3' %}">Ambiance 1</option>
@@ -7,4 +9,3 @@
   </select>
   <audio id="music" loop preload="metadata"></audio>
 </div>
-<script src="{% static 'boutique/player.js' %}"></script>

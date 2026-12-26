@@ -1,3 +1,5 @@
+// Les formulaires restent des envois classiques.
+if (window.Turbo) Turbo.config.forms.mode = "optin";
 const audio = document.getElementById("music");
 const toggle = document.getElementById("music-toggle");
 const select = document.getElementById("music-track");
