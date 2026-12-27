@@ -35,5 +35,22 @@
    <a href="{% url 'boutique:checkout' %}" class="btn btn-dark w-100 mb-2">Commander</a>
 {% endif %}
 
+
+
+{% if items %}
+  <form method="post" action="{% url 'boutique:save_reminder' %}" class="card card-body my-3">
+    {% csrf_token %}
+    <h2 class="h6">Pas prêt à commander ? Recevez un rappel</h2>
+    <input name="name" class="form-control mb-2" placeholder="Votre nom" maxlength="100" required>
+    <input name="phone" type="tel" class="form-control mb-2" placeholder="Numéro WhatsApp" maxlength="20" required>
+    <label class="form-check mb-2">
+      <input type="checkbox" name="consent" value="1" class="form-check-input" required>
+      <span class="form-check-label">J'accepte d'être contacté au sujet de ce panier.</span>
+    </label>
+    <button class="btn btn-outline-dark">Me le rappeler</button>
+  </form>
+{% endif %}
+
+
 <a href="{% url 'boutique:product_list' %}" class="btn btn-link px-0">Continuer mes achats</a>
 {% endblock %}

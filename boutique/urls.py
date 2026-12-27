@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import checkout, designs, favorites, pages, views
+from . import checkout, designs, favorites, pages , relance, views
 
 app_name = "boutique"
 
@@ -20,4 +20,5 @@ urlpatterns = [
     path("favoris/<slug:slug>/", favorites.toggle_favorite, name="toggle_favorite"),
     path("designs/", designs.designs, name="designs"),
     path("designs/favori/", designs.toggle_design, name="toggle_design"),
+    path("panier/rappel/", relance.save_reminder, name="save_reminder"),
 ]

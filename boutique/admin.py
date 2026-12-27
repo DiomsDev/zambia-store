@@ -1,8 +1,11 @@
 from django.contrib import admin
+from django.utils.html import format_html
 
 from .models import (
-    BlogPost, Color, Option, Order, OrderItem, Product, SupportTicket,
+    BlogPost, Color, Option, Order, OrderItem, Product, ProductPhoto, SupportTicket,
 )
+from .relance import reminder_link
+
 
 @admin.register(Color)
 class ColorAdmin(admin.ModelAdmin):
@@ -27,6 +30,11 @@ class OptionAdmin(admin.ModelAdmin):
     list_editable = ("position",)
 
 
+class ProductPhotoInline(admin.TabularInline):
+    model = ProductPhoto
+    extra = 4
+
+
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ("name", "price", "weight_gsm", "is_published")
@@ -34,6 +42,7 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ("name",)
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("colors", "sizes", "materials", "styles")
+    inlines = [ProductPhotoInline]
 
 
 class OrderItemInline(admin.TabularInline):
@@ -44,12 +53,18 @@ class OrderItemInline(admin.TabularInline):
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
     list_display = (
-        "customer_name", "phone", "status", "motivation", "total", "created_at"
+        "customer_name", "phone", "status", "motivation", "total", "created_at", "relancer"
     )
     list_filter = ("status", "motivation")
     search_fields = ("customer_name", "phone", "email")
     inlines = [OrderItemInline]
-    
+
+    @admin.display(description="Relance")
+    def relancer(self, order):
+        if order.status != Order.Status.DRAFT:
+            return "-"
+        return format_html(
+            '<a href="{}" target="_blank" rel="noopener">WhatsApp</a>', reminder_link(order))
 
 
 @admin.register(SupportTicket)
@@ -64,4 +79,3 @@ class SupportTicketAdmin(admin.ModelAdmin):
 class BlogPostAdmin(admin.ModelAdmin):
     list_display = ("title", "cut", "color", "is_published")
     list_filter = ("cut", "is_published")
-        

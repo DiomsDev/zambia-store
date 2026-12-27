@@ -13,6 +13,15 @@
     .product-card:hover .back-view { opacity: 1; }
   }
 </style>
+
+{% if request.session.cart %}
+  <div class="alert alert-warning d-flex justify-content-between align-items-center">
+    <span>Votre panier vous attend.</span>
+    <a href="{% url 'boutique:cart_detail' %}" class="btn btn-dark btn-sm">Finaliser</a>
+  </div>
+{% endif %}
+
+
 <h1 class="h3 mb-3">Nos tee-shirts</h1>
 
 <form method="get" class="row g-2 mb-4">

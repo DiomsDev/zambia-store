@@ -173,3 +173,24 @@ class BlogPost(models.Model):
 
     def __str__(self):
         return self.title    
+    
+    
+    
+class ProductPhoto(models.Model):
+    class Angle(models.IntegerChoices):
+        FRONT = 1, "Face"
+        RIGHT = 2, "Profil droit"
+        BACK = 3, "Dos"
+        LEFT = 4, "Profil gauche"
+        FABRIC = 5, "Détail du tissu"
+
+    product = models.ForeignKey(Product, related_name="photos", on_delete=models.CASCADE)
+    angle = models.PositiveSmallIntegerField("angle", choices=Angle.choices)
+    image_url = models.URLField("image")
+
+    class Meta:
+        ordering = ["angle"]
+
+    def __str__(self):
+        return f"{self.product} - {self.get_angle_display()}"    
+    

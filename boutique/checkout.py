@@ -7,6 +7,7 @@ from reportlab.pdfgen import canvas
 from .cart import Cart
 from .forms import CheckoutForm
 from .models import Order, OrderItem
+from .relance import delete_drafts
 
 CONGRATS = {
     Order.Motivation.GIFT: "Bravo ! Votre cadeau va faire plaisir.",
@@ -30,6 +31,7 @@ def checkout(request):
             order = form.save(commit=False)
             order.status = Order.Status.PENDING
             order.save()
+            delete_drafts(order.phone)
             for line in items:
                 OrderItem.objects.create(
                     order=order,
