@@ -58,17 +58,13 @@
     <div class="col-6 col-md-4 col-lg-3">
       <div class="card h-100 product-card">
         <div class="product-visual" data-gsm="{{ product.weight_gsm }}"
-             data-color="{{ product.published_colors.0.hex_code }}" data-style="{{ product.styles.all.0.name }}">
+             data-color="{{ product.published_colors.0.hex_code }}" data-style="{{ product.styles.all.0.name }}"
+             data-photos="{% for photo in product.photos.all %}{% if photo.angle > 1 and photo.angle < 5 %}{{ photo.image_url }} {% endif %}{% endfor %}">
           {% if product.image_url %}
             <img src="{{ product.image_url }}" class="card-img-top product-img" alt="{{ product.name }}" loading="lazy">
           {% else %}
             <div class="card-img-top product-img"></div>
           {% endif %}
-          {% for photo in product.photos.all %}
-            {% if photo.angle == 3 %}
-              <img src="{{ photo.image_url }}" class="product-img back-view" alt="{{ product.name }} de dos" loading="lazy">
-            {% endif %}
-          {% endfor %}
         </div>
         <div class="card-body">
           <h2 class="h6">{{ product.name }}</h2>

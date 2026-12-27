@@ -297,12 +297,33 @@
     if (hover) hover.visual = null;
   }
 
+    // Plusieurs vraies photos : elles défilent au survol. Renvoie false sinon.
+  function showPhotos(card, clientX) {
+    const visual = card.querySelector(".product-visual");
+    const image = visual?.querySelector("img");
+    const others = visual?.dataset.photos?.trim();
+    if (!image || !others) return false;
+    image.dataset.front ||= image.getAttribute("src");
+    const frames = [image.dataset.front, ...others.split(/\s+/)];
+    const box = visual.getBoundingClientRect();
+    const index = Math.floor(((clientX - box.left) / box.width) * frames.length);
+    const src = frames[Math.max(0, Math.min(frames.length - 1, index))];
+    if (image.getAttribute("src") !== src) image.src = src;
+    return true;
+  }
+
   document.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
     const card = event.target.closest(".product-card");
-    if (card) showHover(card, event.clientX).catch(hideHover);
-    else hideHover();
+    // Les cartes quittées reprennent leur photo de face.
+    document.querySelectorAll("img[data-front]").forEach((image) => {
+      if (!card?.contains(image)) image.src = image.dataset.front;
+    });
+    if (!card || showPhotos(card, event.clientX)) hideHover();
+    else showHover(card, event.clientX).catch(hideHover);
   });
+
+
   document.addEventListener("turbo:before-render", () => {
     hideHover();
     hover?.view.dispose();
