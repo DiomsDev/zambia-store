@@ -60,4 +60,15 @@
   </div>
 </div>
 {% include "boutique/preview.html" %}
+{% if product.image_url %}
+<div class="row justify-content-center my-4">
+  <div class="col-12 col-md-6 col-lg-4 text-center">
+    <button type="button" id="make-video" class="btn btn-dark w-100 mb-3"
+            data-image="{{ product.image_url }}" data-name="{{ product.name }}" data-price="{{ product.price }}">
+      ▶ Créer la vidéo de cet article
+    </button>
+    <div id="video-box"></div>
+  </div>
+</div>
+{% endif %}
 {% endblock %}
