@@ -1,11 +1,12 @@
 from django.urls import path
 
-from . import checkout, favorites, pages, views
+from . import checkout, designs, favorites, pages, views
 app_name = "boutique"
 
 urlpatterns = [
     path("", views.product_list, name="product_list"),
     path("produit/<slug:slug>/", views.product_detail, name="product_detail"),
+    path("designs/", designs.design_list, name="design_list"),
     path("favoris/", favorites.favorite_list, name="favorite_list"),
     path("favoris/toggle/<slug:slug>/", favorites.toggle_favorite, name="toggle_favorite"),
     path("panier/", views.cart_detail, name="cart_detail"),

@@ -1,0 +1,52 @@
+{% extends "boutique/base.html" %}
+
+{% block content %}
+<h1 class="h3">Designs à la demande</h1>
+<p class="text-muted">De nouveaux designs à chaque chargement, selon vos centres d'intérêt et vos favoris.</p>
+
+<form method="get" class="mb-4">
+  <input type="hidden" name="gouts" value="1">
+  {% for key, theme in themes %}
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" name="theme" value="{{ key }}" id="t-{{ key }}"
+             {% if key in chosen %}checked{% endif %}>
+      <label class="form-check-label" for="t-{{ key }}">{{ theme.0 }}</label>
+    </div>
+  {% endfor %}
+  <button class="btn btn-dark btn-sm">Nouveaux designs</button>
+</form>
+
+<div class="row g-3">
+  {% for d in designs %}
+    <div class="col-6 col-md-4">
+      <div class="card h-100 p-2 text-center">
+        {{ d.svg }}
+        <p class="small mb-2">{{ d.theme }} · {{ d.word }}</p>
+        <form method="post" action="{% url 'boutique:toggle_design' %}">
+          {% csrf_token %}
+          <input type="hidden" name="key" value="{{ d.key }}">
+          <button class="btn btn-outline-dark btn-sm">♡ Enregistrer</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<h2 class="h5 mt-5">Mes designs favoris</h2>
+<div class="row g-3">
+  {% for d in saved %}
+    <div class="col-4 col-md-2">
+      <div class="card h-100 p-2 text-center">
+        {{ d.svg }}
+        <form method="post" action="{% url 'boutique:toggle_design' %}">
+          {% csrf_token %}
+          <input type="hidden" name="key" value="{{ d.key }}">
+          <button class="btn btn-link btn-sm text-danger">Retirer</button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">Aucun favori pour le moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}
