@@ -1,10 +1,11 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.utils.html import format_html
 
 from .models import (
     BlogPost, Color, Option, Order, OrderItem, Product, ProductPhoto, SupportTicket,
 )
 from .relance import reminder_link
+from .social import publish_to_telegram, share_links
 
 
 @admin.register(Color)
@@ -37,12 +38,39 @@ class ProductPhotoInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "price", "weight_gsm", "is_published")
+    list_display = ("name", "price", "weight_gsm", "is_published", "partager")
     list_filter = ("is_published",)
     search_fields = ("name",)
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("colors", "sizes", "materials", "styles")
     inlines = [ProductPhotoInline]
+    actions = ["publish_selected"]
+
+    @admin.display(description="Partager")
+    def partager(self, product):
+        if not product.is_published:
+            return "-"
+        whatsapp, facebook = share_links(product)
+        return format_html(
+            '<a href="{}" target="_blank" rel="noopener">WhatsApp</a> · '
+            '<a href="{}" target="_blank" rel="noopener">Facebook</a>', whatsapp, facebook)
+
+    def _publish(self, request, product):
+        ok, text = publish_to_telegram(product)
+        messages.add_message(
+            request, messages.SUCCESS if ok else messages.WARNING, f"{product.name} : {text}")
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        # Publication automatique dès qu'un article est mis en ligne.
+        if obj.is_published and (not change or "is_published" in form.changed_data):
+            self._publish(request, obj)
+
+    @admin.action(description="Publier sur Telegram")
+    def publish_selected(self, request, queryset):
+        for product in queryset.filter(is_published=True):
+            self._publish(request, product)
+
 
 
 class OrderItemInline(admin.TabularInline):
