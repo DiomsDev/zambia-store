@@ -1,14 +1,12 @@
 from django.urls import path
 
 from . import checkout, designs, favorites, pages, views
+
 app_name = "boutique"
 
 urlpatterns = [
     path("", views.product_list, name="product_list"),
     path("produit/<slug:slug>/", views.product_detail, name="product_detail"),
-    path("designs/", designs.design_list, name="design_list"),
-    path("favoris/", favorites.favorite_list, name="favorite_list"),
-    path("favoris/toggle/<slug:slug>/", favorites.toggle_favorite, name="toggle_favorite"),
     path("panier/", views.cart_detail, name="cart_detail"),
     path("panier/ajouter/<slug:slug>/", views.cart_add, name="cart_add"),
     path("panier/modifier/", views.cart_update, name="cart_update"),
@@ -18,4 +16,8 @@ urlpatterns = [
     path("sav/", pages.support, name="support"),
     path("blog/", pages.blog, name="blog"),
     path("suivi/", pages.tracking, name="tracking"),
+    path("favoris/", favorites.favorite_list, name="favorite_list"),
+    path("favoris/<slug:slug>/", favorites.toggle_favorite, name="toggle_favorite"),
+    path("designs/", designs.designs, name="designs"),
+    path("designs/favori/", designs.toggle_design, name="toggle_design"),
 ]
